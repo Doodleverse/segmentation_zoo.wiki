@@ -151,13 +151,14 @@ Segapp.launch()
 
 ### Organize files
 
-1. Add requirements.txt file to the root directory
+1. Add requirements.txt file to the root directory, including our very own [doodleverse_utils](https://pypi.org/project/doodleverse-utils/) package
 
 ```
 tensorflow
 numpy
 matplotlib
 scikit-image
+doodleverse_utils
 ```
 
 2. Add example imagery to a folder called `examples`
