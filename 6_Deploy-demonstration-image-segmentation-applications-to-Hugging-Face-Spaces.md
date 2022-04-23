@@ -48,69 +48,8 @@ import numpy as np
 import tensorflow as tf
 import matplotlib.pyplot as plt
 from skimage.transform import resize
-```
-
-Utility functions from Zoo are needed, to rescale the image, and make a color label image
-
-```
-#from SegZoo
-def standardize(img):
-    #standardization using adjusted standard deviation
-
-    N = np.shape(img)[0] * np.shape(img)[1]
-    s = np.maximum(np.std(img), 1.0/np.sqrt(N))
-    m = np.mean(img)
-    img = (img - m) / s
-    del m, s, N
-    #
-    if np.ndim(img)==2:
-        img = np.dstack((img,img,img))
-    return img
-
-
-def fromhex(n):
-    """hexadecimal to integer"""
-    return int(n, base=16)
-
-def label_to_colors(
-    img,
-    mask,
-    alpha,  # =128,
-    colormap,  # =class_label_colormap, #px.colors.qualitative.G10,
-    color_class_offset,  # =0,
-    do_alpha,  # =True
-):
-    """
-    Take MxN matrix containing integers representing labels and return an MxNx4
-    matrix where each label has been replaced by a color looked up in colormap.
-    colormap entries must be strings like plotly.express style colormaps.
-    alpha is the value of the 4th channel
-    color_class_offset allows adding a value to the color class index to force
-    use of a particular range of colors in the colormap. This is useful for
-    example if 0 means 'no class' but we want the color of class 1 to be
-    colormap[0].
-    """
-
-    colormap = [
-        tuple([fromhex(h[s : s + 2]) for s in range(0, len(h), 2)])
-        for h in [c.replace("#", "") for c in colormap]
-    ]
-
-    cimg = np.zeros(img.shape[:2] + (3,), dtype="uint8")
-    minc = np.min(img)
-    maxc = np.max(img)
-
-    for c in range(minc, maxc + 1):
-        cimg[img == c] = colormap[(c + color_class_offset) % len(colormap)]
-
-    cimg[mask == 1] = (0, 0, 0)
-
-    if do_alpha is True:
-        return np.concatenate(
-            (cimg, alpha * np.ones(img.shape[:2] + (1,), dtype="uint8")), axis=2
-        )
-    else:
-        return cimg
+from doodleverse_utils.prediction_imports import *
+from doodleverse_utils.imports import *
 ```
 
 These are the commands for loading and compiling the model
@@ -122,33 +61,59 @@ model = tf.keras.models.load_model(filepath, compile = True)
 model.compile
 ```
 
+We use test-time augmentation consisting of 4 image transformations. Otsu thresholding is also used, with a small bias to ensure liberal coin identification
+
 ```
-#segmentation
-def segment(input_img):
+def segment(input_img, dims=(768, 768)):
 
-    # get input image dims
     w = input_img.shape[0]
-    h = input_img.shape[1]      
-
-    # standardize and resize for model
+    h = input_img.shape[1]       
     img = standardize(input_img)
-    img = resize(img, (768, 768), preserve_range=True, clip=True) 
+    
+    img = resize(img, dims, preserve_range=True, clip=True) 
     img = np.expand_dims(img,axis=0)
+    
+    est_label = model.predict(img) 
 
-    # get model prediction, squeeze, and resize to original dimensions
-    est_label = model.predict(img)
+   
+    #Test Time Augmentation
+    est_label2 = np.flipud(model.predict((np.flipud(img)), batch_size=1))
+    est_label3 = np.fliplr(model.predict((np.fliplr(img)), batch_size=1))
+    est_label4 = np.flipud(np.fliplr(model.predict((np.flipud(np.fliplr(img))))))
+
+    #soft voting - sum the softmax scores to return the new TTA estimated softmax scores
+    est_label = est_label + est_label2 + est_label3 + est_label4
+    est_label /= 4
+    
     pred = np.squeeze(est_label, axis=0)
     pred = resize(pred, (w, h), preserve_range=True, clip=True)
-
-    # use argmax for integer label
-    mask = np.argmax(pred,-1)
     
+    bias=.1
+    thres_land = threshold_otsu(pred[:,:,1])-bias
+    print("Land threshold: %f" % (thres_land))
+    mask = (pred[:,:,1]>=thres_land).astype('uint8')
+
+    #pred = np.squeeze(est_label, axis=0)
+    #pred = resize(pred, (w, h), preserve_range=True, clip=True)
+    #mask = np.argmax(pred,-1)
+
+   
     class_label_colormap = [
         "#3366CC",
-        "#DC3912"
+        "#DC3912",
+        "#FF9900",
+        "#109618",
+        "#990099",
+        "#0099C6",
+        "#DD4477",
+        "#66AA00",
+        "#B82E2E",
+        "#316395",
     ]
+    
+    # add classes
+    class_label_colormap = class_label_colormap[:2]
 
-    # make a color overlay
     color_label = label_to_colors(
         mask,
         input_img[:, :, 0] == 0,
@@ -159,6 +124,8 @@ def segment(input_img):
     )
     
     #overlay plot
+    #plt.figure(figsize=(8,8))
+    plt.clf()
     plt.imshow(input_img,cmap='gray')
     plt.imshow(color_label, alpha=0.4)
     plt.axis("off")
