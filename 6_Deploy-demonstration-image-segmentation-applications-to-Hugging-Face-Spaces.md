@@ -140,11 +140,16 @@ title = "Find coins in images of sand!"
 description = "This model segments beach sediment imagery into two classes: a) background, and b) coin" 
 ```
    
-... creating a list of examples, then passing all arguments to the `gr.Interface` function
+... creating a list of examples, create multiple outputs and a single input, then passing all arguments to the `gr.Interface` function
  
 ```
 examples = [['examples/20190828_152930.jpg'],['examples/20191010_135020.jpg']] 
-Segapp = gr.Interface(segment, gr.inputs.Image(), "image", title = title, description = description, examples=examples)
+
+inp = gr.inputs.Image()
+out1 = gr.outputs.Image(type='numpy')
+out2 = gr.outputs.Plot(type='matplotlib')
+
+Segapp = gr.Interface(segment, inp, [out1, out2], title = title, description = description, examples=examples, theme="grass", flagging_options=["bad", "ok", "good", "perfect"])
 
 Segapp.launch()
 ```
