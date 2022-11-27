@@ -1,41 +1,18 @@
 The demo app is live [here](https://huggingface.co/spaces/dbuscombe/SandyCoins)
 
 ### Build the model for deployment
-The basic recipe for building a model for deployment is to first define it programmatically
 
-```
-model =  custom_resunet((TARGET_SIZE[0], TARGET_SIZE[1], N_DATA_BANDS),
-                         FILTERS,
-                         nclasses=[NCLASSES+1 if NCLASSES==1 else NCLASSES][0],
-                         kernel_size=(KERNEL,KERNEL),
-                         strides=STRIDE,
-                         dropout=DROPOUT,#0.1,
-                         dropout_change_per_layer=DROPOUT_CHANGE_PER_LAYER,#0.0,
-                         dropout_type=DROPOUT_TYPE,#"standard",
-                         use_dropout_on_upsampling=USE_DROPOUT_ON_UPSAMPLING,#False,
-                         )
-```
+Use the Segmentation Gym function [gen_saved_model.py](https://github.com/Doodleverse/segmentation_gym/blob/main/utils/gen_saved_model.py) to create a model in `.pb` format from an existing model with model weights from h5 file
 
-then compile with no custom metrics or loss functions
-
-```
-model.compile(optimizer = 'adam', loss = tf.keras.losses.CategoricalCrossentropy())
-```
-
-then add the trained model weights from h5 file
-
-```
-model.load_weights(weights)
-```
-
-and finally save the model in `.pb` format
-
-```
-model.save('saved_model')
-```
 
 ### Create a Hugging Face account and create a new Space
-Create a free account on [Hugging Face](https://huggingface.co/), and create a new Space for your app.
+
+1. Create a free account on [Hugging Face](https://huggingface.co/)
+2. create a new Space for your app.
+3. give it a name and a license 
+4. select 'gradio', and 'public', and then 'create space'
+
+On your machine, clone it `git clone https://huggingface.co/spaces/dbuscombe/NameOfYourSpace`
 
 
 ### Create the `app.py` using Gradio
@@ -75,7 +52,6 @@ def segment(input_img, dims=(768, 768)):
     
     est_label = model.predict(img) 
 
-   
     #Test Time Augmentation
     est_label2 = np.flipud(model.predict((np.flipud(img)), batch_size=1))
     est_label3 = np.fliplr(model.predict((np.fliplr(img)), batch_size=1))
@@ -173,7 +149,9 @@ doodleverse_utils
 
 ### Deploy to Hugging Face Spaces
 
-[Git LFS](https://git-lfs.github.com/) is used for model and example imagery, then you add, commit and push as normal
+[Git LFS](https://git-lfs.github.com/) is used for model and example imagery. You need to install it using `git lfs install` or a pre-built binary for your OS
+
+Then you add, commit and push as normal like below:
 
 ```
 git lfs track ".\examples\*.*"
@@ -182,3 +160,7 @@ git add .
 git commit -m "msg"
 git push
 ```
+
+(input your HuggingFace username and password)
+
+Hugging Face will then build the model and deploy it
