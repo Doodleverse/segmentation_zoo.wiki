@@ -12,7 +12,7 @@ Use the Segmentation Gym function [gen_saved_model.py](https://github.com/Doodle
 3. give it a name and a license 
 4. select 'gradio', and 'public', and then 'create space'
 
-On your machine, clone it `git clone https://huggingface.co/spaces/dbuscombe/NameOfYourSpace`
+On your machine, clone it `git clone https://huggingface.co/spaces/YourUserName/NameOfYourSpace`
 
 
 ### Create the `app.py` using Gradio
