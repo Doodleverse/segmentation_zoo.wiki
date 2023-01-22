@@ -59,7 +59,7 @@ the following classes:
 * For Landsat-7/8, Sentinel-2, and similar satellite scenes. Res-UNet model sets available for 7-band (R+G+B+NIR+SWIR+NDWI+MNDWI) imagery
 
 
-### Aerial shoreline image models
+## Aerial shoreline image models
 Imagery must be in 8-bit jpeg format. `aerial_2class_6234122` contains Residual UNets whereas `aerial_2class_6235090` contains UNets 
 
 For oblique aerial images of coasts. For finding the water. UNet model sets available for for RGB imagery and the following classes:
@@ -73,7 +73,7 @@ For oblique aerial images of coasts. For finding the water. UNet model sets avai
 * Zenodo release: https://zenodo.org/record/6235090
 
 
-### Orthomosaic shoreline image models
+## Orthomosaic shoreline image models
 
 Imagery must be in 8-bit jpeg format. `ortho_2class_6410157` contains Residual UNets 
 
