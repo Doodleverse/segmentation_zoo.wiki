@@ -6,7 +6,7 @@
 Segmentation Zoo allows you to apply models that have been pre-trained on labeled imagery. Those models are hosted on Zenodo.
 
 ## Landsat/Sentinel-2 models
-Imagery must be in 8-bit jpeg format. All models are Residual UNets 
+These models have been made for the [CoastSeg](https://github.com/SatelliteShorelines/CoastSeg) package. Imagery must be in 8-bit jpeg format. All models are Residual UNets 
 
 
 ### 2-class 
@@ -57,30 +57,4 @@ the following classes:
 #### sat_7band_4class_7358284
 * Zenodo release: https://zenodo.org/record/7358284
 * For Landsat-7/8, Sentinel-2, and similar satellite scenes. Res-UNet model sets available for 7-band (R+G+B+NIR+SWIR+NDWI+MNDWI) imagery
-
-
-## Aerial shoreline image models
-Imagery must be in 8-bit jpeg format. `aerial_2class_6234122` contains Residual UNets whereas `aerial_2class_6235090` contains UNets 
-
-For oblique aerial images of coasts. For finding the water. UNet model sets available for for RGB imagery and the following classes:
-0. water
-1. land
-
-#### aerial_2class_6234122
-* Zenodo release: https://zenodo.org/record/6234122
-
-#### aerial_2class_6235090
-* Zenodo release: https://zenodo.org/record/6235090
-
-
-## Orthomosaic shoreline image models
-
-Imagery must be in 8-bit jpeg format. `ortho_2class_6410157` contains Residual UNets 
-
-For orthomosaic images of coasts. For finding the water. Res-UNet model sets available for RGB imagery and the following classes:
-0. other
-1. water
-
-#### ortho_2class_6410157
-* Zenodo release: https://zenodo.org/record/6410157
 
