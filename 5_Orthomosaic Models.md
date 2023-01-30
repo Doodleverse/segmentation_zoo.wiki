@@ -7,19 +7,24 @@ Segmentation Zoo allows you to apply models that have been pre-trained on labele
 ## Orthomosaic / generic landcover classes
 These models have been made for the [Seg2Map](https://github.com/Doodleverse/seg2map) package. 
 
-### Coast Train 2 (forthcoming)
+### Coast Train 2
 * [Coast Train](https://coasttrain.github.io/CoastTrain/) / NAIP
 * 5 class [dataset](https://coasttrain.github.io/CoastTrain/docs/Version%201:%20March%202022/data) (water, whitewater, sediment, bare terrain, other terrain)
+* Buscombe, Daniel. (2023). Doodleverse/Segmentation Zoo/Seg2Map Res-UNet models for CoastTrain/5-class segmentation of RGB 768x768 NAIP images (v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7566992
 
 ### Coast Train 3 (forthcoming)
  * 8 class [dataset](https://coasttrain.github.io/CoastTrain/docs/Version%201:%20March%202022/data) (water, whitewater, sediment, bare terrain, marsh veg, terrestrial veg, ag., dev.)
-* zenodo release of 5-class models for 768x768 imagery [zenodo page](https://doi.org/10.5281/zenodo.7566992)   
 * zenodo release of 8-class models for 768x768 imagery [zenodo page](https://doi.org/10.5281/zenodo.7570583)   
 
-### FloodNet (forthcoming)
+### FloodNet768
 * [FloodNet](https://github.com/BinaLab/FloodNet-Challenge-EARTHVISION2021) / UAV
 * 10 class [dataset](https://github.com/BinaLab/FloodNet-Challenge-EARTHVISION2021) (Background, Building-flooded, Building-non-flooded, Road-flooded, Road-non-flooded, Water, Tree, Vehicle, Pool, Grass)
 * zenodo release for 768 x 512 models [zenodo page](https://doi.org/10.5281/zenodo.7566810)
+* Buscombe, Daniel. (2023). Doodleverse/Segmentation Zoo/Seg2Map Res-UNet models for FloodNet/10-class segmentation of RGB 768x512 UAV images (v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7566810
+
+### FloodNet1024 (forthcoming)
+* [FloodNet](https://github.com/BinaLab/FloodNet-Challenge-EARTHVISION2021) / UAV
+* 10 class [dataset](https://github.com/BinaLab/FloodNet-Challenge-EARTHVISION2021) (Background, Building-flooded, Building-non-flooded, Road-flooded, Road-non-flooded, Water, Tree, Vehicle, Pool, Grass)
 * zenodo release for 1024 x 768 models [zenodo page](https://doi.org/10.5281/zenodo.7566797)
 
 ### Chesapeake (forthcoming)
@@ -55,10 +60,9 @@ For orthomosaic images of coasts. For finding the water. Res-UNet model sets ava
 * Zenodo release: https://zenodo.org/record/6410157
 * Residual UNets 
 
-### Coast Train 1 (forthcoming)
-  - [ ] [Coast Train](https://coasttrain.github.io/CoastTrain/) / aerial / high-res. sat
-    - [X] 2 class [dataset](https://coasttrain.github.io/CoastTrain/docs/Version%201:%20March%202022/data) (water, other)
-    - [ ] set of models
-    - [ ] zenodo release for 768x768 imagery [zenodo page](https://doi.org/10.5281/zenodo.7574784) 
+### Coast Train 1
+* [Coast Train](https://coasttrain.github.io/CoastTrain/) / NAIP
+* 2 class [dataset](https://coasttrain.github.io/CoastTrain/docs/Version%201:%20March%202022/data) (water, other)
+* Buscombe, Daniel. (2023). Doodleverse/Segmentation Zoo/Seg2Map Res-UNet models for CoastTrain water/other segmentation of RGB 768x768 orthomosaic images (v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7574784
 
 
