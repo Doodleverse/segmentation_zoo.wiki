@@ -39,5 +39,6 @@ These models have been made for the [Seg2Map](https://github.com/Doodleverse/seg
 
 ### AAAI-buildings
 * forthcoming
+https://zenodo.org/record/7607895
 
 
