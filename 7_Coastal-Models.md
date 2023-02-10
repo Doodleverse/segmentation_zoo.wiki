@@ -35,8 +35,10 @@ For orthomosaic images of coasts. For finding the water. Res-UNet model sets ava
 * set of models for 512x512 imagery [zenodo page](https://doi.org/10.5281/zenodo.7576904) 
 * Buscombe, Daniel. (2023). Doodleverse/Segmentation Zoo/Seg2Map Res-UNet models for Chesapeake/7-class segmentation of RGB 512x512 high-res. images (v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7576904
 
-### (NOAA ERI)
-* forthconing
+### NOAA ERI 4 class
+* 4 class [dataset](https://doi.org/10.5281/zenodo.7268083) (water, sediment, vegetation, built envt.)
+* Zenodo release of [4-class model for 512x512 imagery](https://doi.org/10.5281/zenodo.7628733)
+* Goldstein, Evan B. (2023). Doodleverse/Segmentation Zoo/Seg2Map Res-UNet model for NOAA ERI/4-class segmentation of RGB 512x512 images (1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7628733
 
 ### Barrier Islands
 * forthcoming
