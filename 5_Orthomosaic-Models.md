@@ -142,6 +142,11 @@ Some example validation outputs:
 
 ## Example labeled imagery
 
+![formodelnoaug_ex1](https://user-images.githubusercontent.com/3596509/221050310-9d525298-d06c-4499-8c1b-32b3b815e8d1.png)
+![formodelnoaug_ex14](https://user-images.githubusercontent.com/3596509/221050320-5c5eefcc-b804-4598-90d2-37064a91b902.png)
+![formodelnoaug_ex27](https://user-images.githubusercontent.com/3596509/221050326-f25f5de7-4b9c-47ae-a5fb-e106264ad657.png)
+![formodelnoaug_ex51](https://user-images.githubusercontent.com/3596509/221050330-56e7b8b4-3b0a-402e-bd67-0b08ec8aba32.png)
+![formodelnoaug_ex64](https://user-images.githubusercontent.com/3596509/221050341-3f5fb7a8-29c1-4b1d-a76d-8d8b665e4458.png)
 
 ## Model for 1024x1024 imagery, building/no-building
 * Zenodo release: https://doi.org/10.5281/zenodo.7607895
@@ -155,8 +160,13 @@ Training curve for the best model:
 
 ![](https://zenodo.org/record/7622733/files/aaai_flood_RGB_1024_v1_trainhist_7.png)
 
-
 Some example validation outputs:
+
+![aaai_RGB_1024_v1_val_92](https://user-images.githubusercontent.com/3596509/221050547-95e238bf-35b2-4336-906c-c0ca84202765.png)
+![aaai_RGB_1024_v1_val_103](https://user-images.githubusercontent.com/3596509/221050556-3cf0f4a5-601b-4a42-9055-d14f429afe6e.png)
+![aaai_RGB_1024_v1_val_114](https://user-images.githubusercontent.com/3596509/221050563-d1d05884-e1d8-4277-bf9b-a80749f46d28.png)
+![aaai_RGB_1024_v1_val_125](https://user-images.githubusercontent.com/3596509/221050569-8934af98-5a0d-4951-8bc3-c4b17cfe35a2.png)
+![aaai_RGB_1024_v1_val_136](https://user-images.githubusercontent.com/3596509/221050578-78728241-c9a5-48f8-b11a-fbb57480ac99.png)
 
 
 ## Model for 1024x1024 imagery, flooded-building/other
@@ -173,6 +183,12 @@ Training curve for the best model:
 
 Some example validation outputs:
 
+![aaai_flood_RGB_1024_v1_val_68](https://user-images.githubusercontent.com/3596509/221050781-7d5bc482-766f-4bc4-9ff8-8a202074e496.png)
+![aaai_flood_RGB_1024_v1_val_71](https://user-images.githubusercontent.com/3596509/221050788-92668eb5-b69b-4b67-82bc-890f0f681c8b.png)
+![aaai_flood_RGB_1024_v1_val_89](https://user-images.githubusercontent.com/3596509/221050793-0b0ea3c1-12ed-4567-b86c-fd8d54d669aa.png)
+![aaai_flood_RGB_1024_v1_val_92](https://user-images.githubusercontent.com/3596509/221050799-74ad1d3d-7992-4012-80b2-69efd814e87a.png)
+![aaai_flood_RGB_1024_v1_val_136](https://user-images.githubusercontent.com/3596509/221050802-9ce9789a-5f1e-4d04-bd40-db79c9a7c4f8.png)
+
 
 
 # :floppy_disk: XBD
@@ -188,6 +204,10 @@ Some example validation outputs:
 
 ## Example labeled imagery
 
+![formodelnoaug_ex28](https://user-images.githubusercontent.com/3596509/217091903-315455bf-6e43-42c7-ad4d-629d2e27d25e.png)
+![formodelnoaug_ex58](https://user-images.githubusercontent.com/3596509/217091907-77f7e4af-00ea-4a06-ba69-4cc78c9e2991.png)
+![formodelnoaug_ex76](https://user-images.githubusercontent.com/3596509/217091909-4463d029-6ddb-4614-83ec-109acd5cc320.png)
+
 
 ## Model for 768x768 imagery, building/no-building
 * Zenodo release: https://zenodo.org/record/7613212
@@ -202,6 +222,12 @@ Training curve for the best model:
 
 Some example validation outputs:
 
+![xbd_building_RGB_768_v4_val_93](https://user-images.githubusercontent.com/3596509/221050056-9053fe54-a49c-40f5-8207-5ae5bd5f6a91.png)
+![xbd_building_RGB_768_v4_val_97](https://user-images.githubusercontent.com/3596509/221050059-eda3f4c1-0210-4576-a812-dd57e27882d9.png)
+![xbd_building_RGB_768_v4_val_104](https://user-images.githubusercontent.com/3596509/221050062-77ec821f-47d4-4097-9fa9-591da88d8c5f.png)
+![xbd_building_RGB_768_v4_val_132](https://user-images.githubusercontent.com/3596509/221050063-7536f401-8356-4660-a170-2b510eeeffec.png)
+![xbd_building_RGB_768_v4_val_137](https://user-images.githubusercontent.com/3596509/221050064-008c5a9c-e8f7-43a0-a6a5-2cb4f0139b42.png)
+
 
 ## Model for 768x768 imagery, building damage
 * Zenodo release: https://doi.org/10.5281/zenodo.7613175
@@ -215,3 +241,10 @@ Training curve for the best model:
 ![](https://zenodo.org/record/7613175/files/xbd_RGB_768_v3_trainhist_7.png)
 
 Some example validation outputs:
+
+![xbd_RGB_768_v3_val_73](https://user-images.githubusercontent.com/3596509/221049903-a967131a-347b-4921-9cf2-6855eaf59d79.png)
+![xbd_RGB_768_v3_val_84](https://user-images.githubusercontent.com/3596509/221049906-73fab961-2842-441b-934c-ee90b06d0086.png)
+![xbd_RGB_768_v3_val_112](https://user-images.githubusercontent.com/3596509/221049914-c5d53b26-0561-441d-8d99-8d87844c2b11.png)
+![xbd_RGB_768_v3_val_113](https://user-images.githubusercontent.com/3596509/221049918-52597fac-09ab-4e57-9276-bf2350c7ac98.png)
+![xbd_RGB_768_v3_val_127](https://user-images.githubusercontent.com/3596509/221049921-559066bc-7f57-4ee0-a6d4-814070111e47.png)
+
