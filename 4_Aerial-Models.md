@@ -67,6 +67,14 @@ Some example validation outputs:
 
 ## Example labeled imagery
 
+![C20060160-0_L14_overlay](https://user-images.githubusercontent.com/3596509/221378582-19c5077c-a68e-4a95-ac2e-f622e2fba3bc.png)
+![C21771409-0_L7_overlay](https://user-images.githubusercontent.com/3596509/221378590-e9636ac7-e47c-45e9-a60a-a4029a1ad8b4.png)
+![P26058502-1_L4_overlay](https://user-images.githubusercontent.com/3596509/221378639-b7f27567-8e0e-40a4-a477-c96c8477c1cb.png)
+![P26058502-2_L4_overlay](https://user-images.githubusercontent.com/3596509/221378641-8c0f86d9-9110-4f4d-b5e2-7cee68ebd5f1.png)
+![P26058502-3_L4_overlay](https://user-images.githubusercontent.com/3596509/221378644-7235ee3c-2469-4e89-95e2-8f5805c7b664.png)
+![P26058556-0_L1_overlay](https://user-images.githubusercontent.com/3596509/221378647-d514e98e-be7d-4c72-a128-70d50189d9ce.png)
+![P26058556-0_L4_overlay](https://user-images.githubusercontent.com/3596509/221378649-1f6a1455-6e21-4c7e-b2c1-e366ebccd293.png)
+
 
 ## Model for 768x512 imagery
 * Zenodo release: https://zenodo.org/record/7631354#.Y_fWsIDMLRY
@@ -75,8 +83,7 @@ Some example validation outputs:
 
 Training curve for the best model: 
 
-
-Some example validation outputs:
+![](https://zenodo.org/record/7631354/files/NOAA_Feb_23_small_trainhist_8.png?download=1)
 
 
 
