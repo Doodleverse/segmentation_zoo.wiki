@@ -93,19 +93,20 @@ Training curve for the best model:
 1. Water
 2. Other
 
-* dataset: forthcoming
-* dataset citation: forthcoming
+* [dataset](https://doi.org/10.5281/zenodo.7268082)
+* dataset citation: Goldstein, Evan B., Buscombe, Daniel, Budavi, Priyanka, Favela, Jaycee, Fitzpatrick, Sharon, Gabbula, Sai Ram Ajay Krishna, Ku, Venus, Lazarus, Eli D., McCune, Ryan, Shah, Manish, Sigdel, Rajesh, & Tagner, Steven. (2022). Segmentation Labels for Emergency Response Imagery from Hurricane Barry, Delta, Dorian, Florence, Isaias, Laura, Michael, Sally, Zeta, and Tropical Storm Gordon (Version v1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.726808
 
 ## Example labeled imagery
 
 
-## Model for 768x512 imagery
-* Zenodo release: forhcoming
-* model citation: forthcoming
-* segmentation zoo model name: 
+## Model for 1024x768 NOAA ERI imagery
+* Zenodo release: https://zenodo.org/record/7604083#.Y_rrpIDMLRY
+* model citation: Buscombe, Daniel. (2023). Doodleverse/Segmentation Zoo Res-UNet models for Aerial/NOAA ERI/2-class (water, nowater) segmentation of RGB 1024x768 high-res. images (v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7604083
+* segmentation zoo model name: `noaa_2class_7604083`
 
 Training curve for the best model: 
 
+![](https://zenodo.org/record/7604083/files/watermask_noaa_1024_768_v1_trainhist_24.png?download=1)
 
 Some example validation outputs:
 
